@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+*.egg-info/
+
+# Models (download separately)
+models/
+!models/.gitkeep
+
+# Temp files
+*.tmp
+*.wav.tmp
+
+# IDE
+.vscode/
+.idea/

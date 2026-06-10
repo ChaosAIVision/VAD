@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VAD — Voice Activity Detection</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div class="header">
+  <h1>🔍 Voice Activity <span>Detection</span></h1>
+  <p>Phát hiện đoạn có tiếng nói bằng Silero VAD · Upload file audio hoặc video bất kỳ</p>
+</div>
+
+<!-- Drop zone -->
+<div id="dropzone" class="dropzone" onclick="document.getElementById('fileinput').click()">
+  <div class="icon">🎵</div>
+  <p class="label">Kéo thả file vào đây hoặc nhấn để chọn</p>
+  <p class="hint">WAV · MP3 · MP4 · MKV · FLAC · AAC · OGG · OPUS · AVI · MOV · WEBM</p>
+</div>
+<input id="fileinput" type="file" style="display:none"
+  accept=".wav,.mp3,.m4a,.flac,.aac,.ogg,.opus,.mp4,.mkv,.avi,.mov,.webm">
+
+<!-- Progress -->
+<div id="progress-wrap" class="progress-wrap">
+  <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+  <div id="progress-msg" class="progress-msg">Đang xử lý…</div>
+</div>
+
+<!-- Stats -->
+<div id="stats-bar" class="stats-bar"></div>
+
+<!-- Table -->
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Bắt đầu</th>
+        <th>Kết thúc</th>
+        <th>Thời lượng</th>
+        <th>Người nói</th>
+        <th>Phát</th>
+      </tr>
+    </thead>
+    <tbody id="seg-body"></tbody>
+  </table>
+</div>
+
+<!-- Player -->
+<div id="player" class="player">
+  <div id="now-playing" class="now-playing">▶ Chưa chọn đoạn nào</div>
+
+  <div id="seekbar-wrap" class="seekbar-wrap">
+    <div class="seekbar-track"></div>
+    <div id="seekbar-fill"  class="seekbar-fill"></div>
+    <div id="seekbar-thumb" class="seekbar-thumb"></div>
+    <span id="seekbar-time"  class="seekbar-time">00:00.0</span>
+    <span id="seekbar-total" class="seekbar-total">00:00.0</span>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn" onclick="playPrev()">⏮ Trước</button>
+    <button class="btn btn-play" onclick="playCurrentRow()">▶ Phát</button>
+    <button class="btn btn-stop" onclick="stopAudio()">⏹ Dừng</button>
+    <button class="btn" onclick="playNext()">⏭ Tiếp</button>
+    <button class="btn btn-copy" id="btn-copy" onclick="copyTimestamps()">📋 Copy timestamps</button>
+  </div>
+</div>
+
+<audio id="audio-el" style="display:none"></audio>
+
+<script src="/js/app.js"></script>
+</body>
+</html>
