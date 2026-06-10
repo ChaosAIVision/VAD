@@ -6,9 +6,9 @@ __pycache__/
 venv/
 *.egg-info/
 
-# Models (download separately)
-models/
-!models/.gitkeep
+# Models (download separately) — top-level only
+/models/
+!/models/.gitkeep
 
 # Temp files
 *.tmp
